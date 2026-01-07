@@ -1,0 +1,129 @@
+body {
+    font-family: sans-serif;
+    background-color: #eee;
+}
+
+.the-title {
+  font-size: 30px;
+  margin: 0;
+  color: rgb(255, 255, 255);
+}
+
+#nav-bar {
+  font-size: 30px;
+  display: flex;
+  gap: 20px;
+  text-decoration: none;
+  color: rgb(255, 255, 255);
+}
+
+#nav-bar a {
+  text-decoration: none;  
+  color: rgb(255, 255, 255); 
+}
+
+#nav-bar a:visited {
+  color: rgb(255, 255, 255); 
+}
+
+#nav-bar a:hover {
+  text-decoration: underline;
+  color: rgb(255, 255, 255);
+}
+
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 97%;
+  background: #000000;
+  border-bottom: 1px solid #000000;
+  padding: 5px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+#Teams{
+    font-size: 30px;
+}
+
+#teamButton {
+    width: 500px;
+    height: 54px;
+    font-size: 40px;
+}
+
+#teamInput {
+    width: 500px;
+    height: 50px;
+    font-size: 40px
+}
+
+.team-div {
+    display: inline;
+}
+
+#full-team-list {
+    width: 360px;
+    height: 50px;
+    font-size: 40px
+}
+
+#Players{
+    font-size: 30px;
+}
+
+#playerButton {
+    width: 500px;
+    height: 54px;
+    font-size: 40px;
+}
+
+#playerInput {
+    width: 500px;
+    height: 50px;
+    font-size: 40px
+}
+
+.player-div {
+    display: inline;
+}
+
+#full-player-list {
+    width: 360px;
+    height: 50px;
+    font-size: 40px
+}
+
+#Games{
+    font-size: 30px;
+}
+
+#gameButton {
+    width: 500px;
+    height: 54px;
+    font-size: 40px;
+}
+
+#gameInput {
+    width: 500px;
+    height: 50px;
+    font-size: 40px
+}
+
+.game-div {
+    display: inline;
+}
+
+#full-game-list {
+    width: 360px;
+    height: 50px;
+    font-size: 40px
+}

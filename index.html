@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Basket Template</title>
+    <link rel="stylesheet" href="../static/styles.css">
+</head>
+<body>
+    <section>
+      <div class="header">
+        <div class="title">
+    <h1 class="the-title">🏀BAPI: Search NBA Info</h1>
+        </div>
+    <nav id="nav-bar">
+    <a href="#Teams">Teams</a>
+    <a href="#Players">Players</a>
+    <a href="#Games">Games</a>   
+    </nav>
+    </div>
+        </section>
+        <section id="Teams">
+            <br><br>
+            <h1>Teams</h2>
+                <div class="team-div">
+                        <input placeholder="Search Teams" id="teamInput" type="text">
+                        <input onclick="teams()" id="teamButton" type="submit" value="Search Team">
+                    <br><br>
+                    <form action="/teams" method="get">
+                        <button type="submit" id="full-team-list">Get full teams list</button>
+                    </form>
+                    <p id="teamSearch"></p>
+                    {% if teams %}
+    <h1>Teams</h1>
+    <ul>
+        {% for team in teams["data"] %}
+            <li>{{ team["full_name"] }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+                </div>
+        </section>
+                <section id="Players">
+            <br><br>
+            <h1>Players</h2>
+                <div class="player-div">
+                        <input placeholder="Search Players" id="playerInput" type="text">
+                        <input onclick="players()" id="playerButton" type="submit" value="Search Player">
+                    <br><br>
+                    <form action="/players" method="get">
+                        <button type="submit" id="full-player-list">Get full players list</button>
+                    </form>
+                </div>
+                <p id="playerSearch"></p>
+                {% if players %}
+    <h1>Players</h1>
+    <ul>
+        {% for player in players["data"] %}
+            <li>{{ player["first_name"] }} {{ player["last_name"] }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+        <section id="Games">
+            <br><br>
+            <h1>Games</h2>
+                <div class="game-div">
+                    <form action="/games" method="get">
+                        <button type="submit" id="full-game-list">Get full games list</button>
+                    </form>
+                </div>
+                {% if games %}
+    <h1>Games</h1>
+    <ul>
+        {% for game in games["data"] %}
+            <li>
+                {{ game["home_team"]["full_name"] }}
+                vs
+                {{ game["visitor_team"]["full_name"] }}
+            </li>
+        {% endfor %}
+    </ul>
+{% endif %}
+<script src="{{ url_for('static', filename='script.js') }}">
+</script>
+</body>
