@@ -12,9 +12,7 @@ api = BalldontlieAPI(api_key=API_KEY)
 def get_teams():
     return api.nba.teams.list()
 def get_players():
-    return api.nba.players.list(per_page=25)
-def get_games():
-    return api.nba.games.list()
+    return api.nba.players.list()
 
 @app.route("/")
 def index():
@@ -33,14 +31,6 @@ def players():
     try:
         players = get_players()
         return render_template("index.html", players=players)
-    except:
-        return render_template("index.html")
-
-@app.route("/games")
-def games():
-    try:
-        games = get_games()
-        return render_template("index.html", games=games)
     except:
         return render_template("index.html")
 
