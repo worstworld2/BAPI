@@ -1,38 +1,76 @@
-from flask import Flask, render_template
-app = Flask(__name__)
+let text = ""
+let search = ""
+let word_list = [];
+function search_function() {
+    for (let i = 0; i < text.length; i++) {
+        word_list.length = 0;
+        let word = "";
+        let score = 0;
+        for (let i = 0; i < text.length; i++) {
+            let letter = text[i];
 
-import os
-from dotenv import load_dotenv
-load_dotenv()
-API_KEY = os.getenv("MY_API_KEY")
+            if (score === 4) {
+                if (letter === "<") {
+                    word_list.push(word);
+                    word = "";
+                    score = 0;
+                } else {
+                    word = word + letter;
+                }
+            }
 
-from balldontlie import BalldontlieAPI
-api = BalldontlieAPI(api_key=API_KEY)
+            if (score === 3) {
+                if (letter === ">") {
+                    score = 4;
+                } else {
+                    score = 0;
+                }
+            }
 
-def get_teams():
-    return api.nba.teams.list()
-def get_players():
-    return api.nba.players.list()
+            if (score === 2) {
+                if (letter === "i") {
+                    score = 3;
+                } else {
+                    score = 0;
+                }
+            }
 
-@app.route("/")
-def index():
-    return render_template("index.html")
+            if (score === 1) {
+                if (letter === "l") {
+                    score = 2;
+                } else {
+                    score = 0;
+                }
+            }
 
-@app.route("/teams")
-def teams():
-    try:
-        teams = get_teams()
-        return render_template("index.html", teams=teams)
-    except:
-        return render_template("index.html")
+            if (letter === "<") {
+                score = 1;
+            }
+        }
 
-@app.route("/players")
-def players():
-    try:
-        players = get_players()
-        return render_template("index.html", players=players)
-    except:
-        return render_template("index.html")
+    }
+    return word_list;
+}
 
-if __name__ == "__main__":
-    app.run(debug=True)
+function teams() {
+  text = document.documentElement.outerHTML;
+  search = document.getElementById("teamInput").value;
+  search_function()
+  if (word_list.includes(search)) {
+        window.open("https://en.wikipedia.org/wiki/" + search, "_blank");
+        document.getElementById("teamSearch").innerHTML = "";
+    } else {
+        document.getElementById("teamSearch").innerHTML = "Invalid input.";
+    }
+}
+function players() {
+  text = document.documentElement.outerHTML;
+  search = document.getElementById("playerInput").value;
+  search_function()
+  if (word_list.includes(search)) {
+        window.open("https://en.wikipedia.org/wiki/" + search, "_blank");
+        document.getElementById("playerSearch").innerHTML = "";
+    } else {
+        document.getElementById("playerSearch").innerHTML = "Invalid input.";
+    }
+}
