@@ -1,1 +1,1 @@
-Full-stack web application that lets you view NBA data using an API. Let's you view all NBA players and teams and includes a search tool that pulls up additional information. You can view the app on https://bapi-d7bd.onrender.com
+Full-stack web application using Flask that lets you view NBA data using an API. Let's you view all NBA players and teams and includes a search tool that pulls up additional information. You can view the app on https://bapi-d7bd.onrender.com
